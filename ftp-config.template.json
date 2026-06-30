@@ -1,0 +1,8 @@
+{
+  "host": "YOUR_FTP_HOST",
+  "user": "YOUR_FTP_USER",
+  "password": "YOUR_FTP_PASSWORD",
+  "remoteDir": "/public_html",
+  "port": 21,
+  "secure": false
+}

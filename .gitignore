@@ -1,0 +1,9 @@
+dist/
+testing/test_results/
+testing/node_modules/
+node_modules/
+ftp-config.json
+.claude/
+live_test_outputs/
+
+

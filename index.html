@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NaviGo Carousel Studio | Premium Instagram Carousel Creator</title>
+  <meta name="description" content="Turn any script, AI news, or X post into a ready-to-post, high-conversion Instagram editorial carousel instantly with NaviGo Tech Solutions.">
+  <meta name="robots" content="index, follow">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate icon" type="image/x-icon" href="favicon.ico">
+  <meta name="theme-color" content="#0a1424">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="img/favicon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
+
+  <!-- Google Fonts — preconnect for faster DNS + non-blocking load -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;600;700;800;900&family=Bebas+Neue&family=Cinzel:wght@400;700;900&family=Courier+Prime:wght@400;700&family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Nunito:wght@400;600;700;800;900&family=Oswald:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Raleway:wght@400;600;700;800;900&display=swap">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="styles.css?v=1.0.16">
+
+  <!-- FontAwesome — blocking so icons are ready on first paint (used in every button) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
+
+  <!-- jsPDF — deferred so it never blocks page render -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <!-- JSZip — used for compiling slide decks into a ZIP file -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+</head>
+<body>
+
+  <!-- Top Accent Stripe -->
+  <div class="masthead-stripe"></div>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="brand-wrapper">
+      <div class="brand-icon" style="padding: 5px;">
+        <img src="img/logo.png?v=1.0.14" alt="NaviGo Brand Logo" style="width: 100%; height: 100%; object-fit: contain; border-radius: 7px; display: block;">
+      </div>
+      <div class="brand-text-block">
+        <div class="brand-live-badge">
+          <span class="live-dot"></span> Live Studio
+        </div>
+        <h1 class="brand-name">NaviGo <span>Studio</span></h1>
+        <p class="brand-tagline">Instagram Carousel Pipeline &nbsp;·&nbsp; AI-Powered</p>
+      </div>
+    </div>
+
+    <!-- Mode tabs live in the header -->
+    <div class="header-mode-tabs">
+      <button class="header-mode-tab active" id="mode_carousel">
+        <i class="fa-solid fa-film"></i> Carousel Studio
+      </button>
+      <button class="header-mode-tab" id="mode_single">
+        <i class="fa-solid fa-image"></i> Single Post
+      </button>
+    </div>
+
+    <div class="header-stats">
+      <div class="header-stat">
+        <span class="stat-value">1080 &times; 1350</span>
+        <span class="stat-label">Export Resolution</span>
+      </div>
+      <div class="header-divider"></div>
+      <div class="header-stat">
+        <span class="stat-value">3 : 4</span>
+        <span class="stat-label">Aspect Ratio</span>
+      </div>
+      <div class="header-divider"></div>
+      <div class="app-meta" id="app_meta_version">
+        <i class="fa-solid fa-code-branch" style="margin-right:5px;"></i> v1.0.12
+      </div>
+      <div class="header-divider"></div>
+      <button class="header-settings-btn" id="btn_open_settings" title="API Configuration">
+        <i class="fa-solid fa-gear"></i> API Keys
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Dashboard Grid -->
+  <main class="dashboard-grid" id="carousel_section">
+
+    <!-- Sidebar Editor Panel (Left Column) -->
+    <aside class="glass-panel" id="editor_aside_panel">
+      <h2 class="section-title"><i class="fa-solid fa-sliders"></i> Configurations</h2>
+
+      <!-- Config Strip: Workspace + Theme always visible -->
+      <div class="config-strip">
+        <div>
+          <span class="config-strip-label">Workspace</span>
+          <select id="brandWorkspace" style="background: rgba(30,144,255,0.06); border: 1px solid rgba(30,144,255,0.18); color: #1e90ff; font-weight: 700; cursor: pointer; padding: 8px 12px; border-radius: 8px; font-size: 12px; width: 100%;">
+            <option value="navigo">NaviGo — AI & Tech</option>
+            <option value="cyberguard">CyberGuard — Cyber</option>
+            <option value="fitflow">FitFlow — Wellness</option>
+            <option value="fintech">FinTech — Finance</option>
+          </select>
+        </div>
+        <div>
+          <span class="config-strip-label">Aesthetic Theme</span>
+          <div class="theme-dot-row" role="radiogroup" aria-label="Theme Selection">
+            <button class="theme-dot-btn active" id="theme_editorial" role="radio" aria-checked="true" title="Classic Cream">
+              <span class="dot" style="background:#c05c3e;"></span> Cream
+            </button>
+            <button class="theme-dot-btn" id="theme_tech" role="radio" aria-checked="false" title="NaviGo Blue">
+              <span class="dot" style="background:#1e90ff;"></span> Blue
+            </button>
+            <button class="theme-dot-btn" id="theme_emerald" role="radio" aria-checked="false" title="Emerald Noir">
+              <span class="dot" style="background:#00cc88;"></span> Noir
+            </button>
+            <button class="theme-dot-btn" id="theme_news" role="radio" aria-checked="false" title="News Impact">
+              <span class="dot" style="background:#ff4757;"></span> News
+            </button>
+            <button class="theme-dot-btn" id="theme_custom" role="radio" aria-checked="false" title="Creator Custom">
+              <span class="dot" style="background:#a855f7;"></span> Custom
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom Theme Settings (shown only when Custom active) -->
+      <div id="custom_theme_panel" class="custom-theme-settings" style="display:none; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:12px; padding:16px; margin-bottom:8px;">
+        <label style="color:#a855f7; font-weight:700; display:flex; align-items:center; gap:6px; margin-bottom:14px; font-size:11px; text-transform:uppercase; letter-spacing:1px;">
+          <i class="fa-solid fa-palette"></i> Custom Theme
+        </label>
+
+        <div class="form-row" style="margin-bottom:12px;">
+          <div>
+            <span class="config-label">Background</span>
+            <select id="custom_bg_type" class="config-select">
+              <option value="solid">Solid Color</option>
+              <option value="gradient" selected>Radial Gradient</option>
+              <option value="linear">Linear Gradient</option>
+            </select>
+          </div>
+          <div>
+            <span class="config-label">Header Font</span>
+            <select id="custom_font_header" class="config-select">
+              <option value="Montserrat" selected>Montserrat</option>
+              <option value="Anton">Anton — News Impact</option>
+              <option value="Barlow Condensed">Barlow Condensed</option>
+              <option value="Bebas Neue">Bebas Neue</option>
+              <option value="Cinzel">Cinzel</option>
+              <option value="Courier Prime">Courier Prime</option>
+              <option value="Inter">Inter</option>
+              <option value="Nunito">Nunito</option>
+              <option value="Oswald">Oswald</option>
+              <option value="Outfit">Outfit</option>
+              <option value="Playfair Display">Playfair Display</option>
+              <option value="Raleway">Raleway</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-bottom:10px;">
+          <div>
+            <span class="config-label">BG Color 1</span>
+            <div class="color-field">
+              <input type="color" id="custom_color_bg" value="#0f172a">
+              <input type="text" id="custom_text_bg" value="#0f172a">
+            </div>
+          </div>
+          <div>
+            <span class="config-label">BG Color 2</span>
+            <div class="color-field">
+              <input type="color" id="custom_color_bg2" value="#020617">
+              <input type="text" id="custom_text_bg2" value="#020617">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-bottom:10px;">
+          <div>
+            <span class="config-label">Accent / Glow</span>
+            <div class="color-field">
+              <input type="color" id="custom_color_accent" value="#3b82f6">
+              <input type="text" id="custom_text_accent" value="#3b82f6">
+            </div>
+          </div>
+          <div>
+            <span class="config-label">Primary Text</span>
+            <div class="color-field">
+              <input type="color" id="custom_color_text" value="#ffffff">
+              <input type="text" id="custom_text_text" value="#ffffff">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-bottom:4px;">
+          <div>
+            <span class="config-label">Secondary Text</span>
+            <div class="color-field">
+              <input type="color" id="custom_color_text2" value="#94a3b8">
+              <input type="text" id="custom_text_text2" value="#94a3b8">
+            </div>
+          </div>
+          <div>
+            <span class="config-label">Extra Overlay</span>
+            <select id="custom_style_overlay" class="config-select">
+              <option value="none">None</option>
+              <option value="grid">Grid Mesh</option>
+              <option value="glow">Soft Aura</option>
+              <option value="watermark" selected>Big Number</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- ① SLIDE EDITOR — Hero section, always visible -->
+      <div class="slide-editor-hero">
+        <div class="slide-editor-hero-title">
+          <i class="fa-solid fa-pen-to-square"></i> Slide Editor
+        </div>
+        <!-- Dynamic Slide Editors populated by drawing engine -->
+        <div id="dynamic_slide_editors"></div>
+      </div>
+
+      <!-- ② AI STORY PIPELINE — open by default -->
+      <details class="config-section" id="section_ai_pipeline" open>
+        <summary>
+          <span><i class="fa-solid fa-bolt" style="color:#ff4757; margin-right:6px;"></i>AI Story Pipeline</span>
+          <i class="fa-solid fa-chevron-down chev"></i>
+        </summary>
+        <div class="config-section-body">
+          <div class="source-tabs" role="tablist" style="margin-bottom:12px;">
+            <button class="source-tab active" id="tab_script" role="tab" aria-selected="true"><i class="fa-solid fa-file-text me-1"></i> Script</button>
+            <button class="source-tab" id="tab_xpost" role="tab" aria-selected="false"><i class="fa-brands fa-twitter me-1"></i> X-Post</button>
+            <button class="source-tab" id="tab_brief" role="tab" aria-selected="false"><i class="fa-solid fa-lightbulb me-1"></i> Brief</button>
+          </div>
+          <span class="config-label">Prompt</span>
+          <textarea id="pipelineInput" placeholder="Paste article text, link, or type an AI prompt (e.g. 'Anthropic doubles Claude limits')..." style="min-height:90px; font-size:13px; line-height:1.5; resize:vertical; margin-bottom:10px;"></textarea>
+          <div class="form-row" style="margin-bottom:12px;">
+            <div>
+              <span class="config-label">Writing Tone</span>
+              <select id="aiTone" class="config-select" style="height:auto; padding:9px 12px !important;">
+                <option value="editorial">News Editorial</option>
+                <option value="viral">Viral Hook</option>
+                <option value="b2b">Authority B2B</option>
+                <option value="empathetic">Empathetic</option>
+              </select>
+            </div>
+            <div>
+              <span class="config-label">Slide Count</span>
+              <select id="slideCountTarget" class="config-select" style="height:auto; padding:9px 12px !important;">
+                <option value="3">3 Slides</option>
+                <option value="4">4 Slides</option>
+                <option value="5" selected>5 Slides</option>
+                <option value="6">6 Slides</option>
+                <option value="7">7 Slides</option>
+                <option value="8">8 Slides</option>
+                <option value="10">10 Slides</option>
+                <option value="12">12 Slides</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Live image-theme indicator — always visible, updates as user types -->
+          <div id="pipeline_image_theme_bar" style="margin-bottom:10px; padding:9px 14px; background:rgba(30,144,255,0.06); border:1px solid rgba(30,144,255,0.15); border-radius:10px; display:flex; align-items:center; gap:8px;">
+            <i class="fa-solid fa-image" style="color:#1e90ff; font-size:12px;"></i>
+            <span style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:#1e90ff;">Image Theme</span>
+            <span style="color:rgba(255,255,255,0.2); font-size:12px;">|</span>
+            <span id="pipeline_theme_label" style="font-size:11px; font-weight:600; color:rgba(255,255,255,0.55); font-family:'Inter',sans-serif;">Type a topic to detect...</span>
+          </div>
+
+          <button class="btn btn-primary" id="btn_generate_pipeline">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Carousel
+          </button>
+        </div>
+      </details>
+
+      <!-- ③ BRAND PROFILE — collapsible -->
+      <details class="config-section" id="section_brand_profile">
+        <summary>
+          <span><i class="fa-solid fa-id-badge" style="color:var(--accent-blue); margin-right:6px;"></i>Brand Profile</span>
+          <i class="fa-solid fa-chevron-down chev"></i>
+        </summary>
+        <div class="config-section-body">
+          <div class="form-row" style="margin-bottom:14px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="brandName">Masthead</label>
+              <input type="text" id="brandName" placeholder="e.g. NaviGo">
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="handle">Instagram Handle</label>
+              <input type="text" id="handle" placeholder="e.g. @navigo_tech">
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:14px;">
+            <label for="channelDesc">Channel Description</label>
+            <input type="text" id="channelDesc" placeholder="e.g. AI breakdowns for builders">
+          </div>
+          <div class="form-group" style="margin-bottom:16px;">
+            <label for="ctaText">Default CTA</label>
+            <textarea id="ctaText" placeholder="Comment 'GROW' and I'll DM you..." style="min-height:60px;"></textarea>
+          </div>
+          <div class="form-row">
+            <button class="btn btn-secondary" id="btn_save_template">
+              <i class="fa-solid fa-cloud-arrow-down"></i> Save Draft
+            </button>
+            <label id="lbl_load_template" class="btn btn-secondary" style="margin-bottom:0; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;">
+              <i class="fa-solid fa-cloud-arrow-up"></i> Load Draft
+              <input type="file" id="btn_load_template" accept=".json" style="display:none;">
+            </label>
+          </div>
+        </div>
+      </details>
+
+      <!-- ④ CAROUSEL TEXT LAYERS — collapsible -->
+      <details class="config-section" id="section_cs_layers" open>
+        <summary>
+          <span><i class="fa-solid fa-layer-group" style="color:var(--accent-blue); margin-right:6px;"></i>Text Layers
+            <span id="cs_slide_indicator" style="font-size:10px; font-weight:600; color:var(--text-secondary); margin-left:6px; opacity:0.7;">Slide 1</span>
+          </span>
+          <i class="fa-solid fa-chevron-down chev"></i>
+        </summary>
+        <div class="config-section-body" style="padding-top:4px;">
+
+          <!-- Phonto-style Text Formatting Toolbar (Carousel) -->
+          <div class="sp-text-format-bar" id="cs_format_bar">
+
+            <!-- Font Family -->
+            <div class="form-group" style="margin-bottom:10px;">
+              <label>Font Family</label>
+              <select id="cs_font_family" class="config-select" style="height:auto; padding:9px 10px !important;">
+                <option value="Montserrat" selected>Montserrat</option>
+                <option value="Anton">Anton — Impact</option>
+                <option value="Barlow Condensed">Barlow Condensed</option>
+                <option value="Bebas Neue">Bebas Neue</option>
+                <option value="Cinzel">Cinzel — Elegant</option>
+                <option value="Courier Prime">Courier Prime</option>
+                <option value="Inter">Inter — Clean</option>
+                <option value="Nunito">Nunito — Round</option>
+                <option value="Oswald">Oswald — Narrow</option>
+                <option value="Outfit">Outfit — Modern</option>
+                <option value="Playfair Display">Playfair Display</option>
+                <option value="Raleway">Raleway — Thin</option>
+              </select>
+            </div>
+
+            <!-- Font Size + Bold / Italic -->
+            <div style="display:flex; align-items:flex-end; gap:10px; margin-bottom:10px;">
+              <div style="flex:1;">
+                <label style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-secondary); display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  Font Size
+                  <span id="cs_font_size_val" style="color:var(--accent-blue); font-size:11px; font-weight:800; background:rgba(30,144,255,0.1); padding:2px 7px; border-radius:6px;">64px</span>
+                </label>
+                <input type="range" id="cs_font_size" min="20" max="130" value="64" step="2"
+                  style="width:100%; height:4px; accent-color:var(--accent-blue); cursor:pointer; border-radius:4px;">
+              </div>
+              <div style="display:flex; gap:5px; padding-bottom:2px;">
+                <button id="cs_btn_bold" class="sp-fmt-btn active" title="Bold" style="font-weight:900; font-size:14px;">B</button>
+                <button id="cs_btn_italic" class="sp-fmt-btn" title="Italic" style="font-style:italic; font-size:14px;">I</button>
+              </div>
+            </div>
+
+            <!-- Alignment -->
+            <div class="form-group" style="margin-bottom:10px;">
+              <label>Text Align</label>
+              <div class="sp-align-picker" id="cs_align_picker">
+                <button class="sp-align-btn active" data-align="left"><i class="fa-solid fa-align-left"></i></button>
+                <button class="sp-align-btn" data-align="center"><i class="fa-solid fa-align-center"></i></button>
+                <button class="sp-align-btn" data-align="right"><i class="fa-solid fa-align-right"></i></button>
+              </div>
+            </div>
+
+            <!-- Text Color + Opacity -->
+            <div style="display:flex; gap:8px; align-items:flex-end; margin-bottom:10px; border-top:1px solid rgba(255,255,255,0.06); padding-top:10px;">
+              <div>
+                <span style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-secondary); display:block; margin-bottom:6px;">Text Color</span>
+                <div class="sp-stroke-color-wrap" title="Text Color" style="width:42px; height:34px; border-radius:8px;">
+                  <input type="color" id="cs_text_color" value="#ffffff">
+                </div>
+              </div>
+              <div style="flex:1;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <span style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-secondary);">Opacity</span>
+                  <span id="cs_opacity_val" style="color:var(--accent-blue); font-size:11px; font-weight:800; background:rgba(30,144,255,0.1); padding:2px 7px; border-radius:6px;">100%</span>
+                </div>
+                <input type="range" id="cs_opacity" min="0" max="100" value="100" step="1"
+                  style="width:100%; height:4px; accent-color:var(--accent-blue); cursor:pointer; border-radius:4px;">
+              </div>
+            </div>
+
+            <!-- Letter Spacing -->
+            <div style="margin-bottom:10px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-secondary);">Letter Spacing</span>
+                <span id="cs_ls_val" style="color:var(--accent-blue); font-size:11px; font-weight:800; background:rgba(30,144,255,0.1); padding:2px 7px; border-radius:6px;">0px</span>
+              </div>
+              <input type="range" id="cs_letter_spacing" min="-10" max="30" value="0" step="1"
+                style="width:100%; height:4px; accent-color:var(--accent-blue); cursor:pointer; border-radius:4px;">
+            </div>
+
+            <!-- Text Background Box -->
+            <div class="sp-stroke-row">
+              <div class="sp-stroke-toggle-wrap">
+                <label class="sp-toggle-label">
+                  <input type="checkbox" id="cs_textbg_enable">
+                  <span class="sp-toggle-track"><span class="sp-toggle-thumb"></span></span>
+                  Text Background Box
+                </label>
+              </div>
+              <div class="sp-stroke-controls" id="cs_textbg_controls">
+                <div class="sp-stroke-color-wrap" title="Box Color">
+                  <input type="color" id="cs_textbg_color" value="#000000">
+                </div>
+                <div style="flex:1;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                    <span style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-secondary);">Opacity</span>
+                    <span id="cs_textbg_opacity_val" style="color:var(--accent-blue); font-size:11px; font-weight:800; background:rgba(30,144,255,0.1); padding:2px 7px; border-radius:6px;">50%</span>
+                  </div>
+                  <input type="range" id="cs_textbg_opacity" min="5" max="100" value="50" step="5"
+                    style="width:100%; height:4px; accent-color:var(--accent-blue); cursor:pointer; border-radius:4px;">
+                </div>
+              </div>
+            </div>
+
+            <!-- Stroke -->
+            <div class="sp-stroke-row" style="margin-top:10px;">
+              <div class="sp-stroke-toggle-wrap">
+                <label class="sp-toggle-label">
+                  <input type="checkbox" id="cs_stroke_enable">
+                  <span class="sp-toggle-track"><span class="sp-toggle-thumb"></span></span>
+                  Stroke (Outline)
+                </label>
+              </div>
+              <div class="sp-stroke-controls" id="cs_stroke_controls">
+                <div class="sp-stroke-color-wrap" title="Stroke Color">
+                  <input type="color" id="cs_stroke_color" value="#000000">
+                </div>
+                <div style="flex:1;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                    <span style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-secondary);">Width</span>
+                    <span id="cs_stroke_width_val" style="color:var(--accent-blue); font-size:11px; font-weight:800; background:rgba(30,144,255,0.1); padding:2px 7px; border-radius:6px;">4px</span>
+                  </div>
+                  <input type="range" id="cs_stroke_width" min="1" max="30" value="4" step="1"
+                    style="width:100%; height:4px; accent-color:var(--accent-blue); cursor:pointer; border-radius:4px;">
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Layers List -->
+          <div class="sp-layers-panel" style="margin-top:12px; border:none; padding:0;">
+            <div class="sp-layers-header">
+              <span class="sp-layers-title"><i class="fa-solid fa-layer-group"></i> Layers</span>
+              <button id="cs_btn_add_layer" class="sp-add-layer-btn">
+                <i class="fa-solid fa-plus"></i> Add Text
+              </button>
+            </div>
+            <div id="cs_layers_list" class="sp-layers-list"></div>
+          </div>
+
+        </div>
+      </details>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons" style="margin-top:20px;">
+        <button class="btn btn-primary" id="btn_download_pdf" style="background:linear-gradient(135deg,#0a66c2 0%,#004182 100%); box-shadow:0 4px 20px rgba(10,102,194,0.3);">
+          <i class="fa-solid fa-file-pdf"></i> Download LinkedIn PDF
+        </button>
+        <button class="btn btn-primary" id="btn_download_deck">
+          <i class="fa-solid fa-download"></i> Download PNG ZIP
+        </button>
+        <button class="btn btn-secondary" id="btn_reset_defaults">
+          <i class="fa-solid fa-rotate-left"></i> Reset Defaults
+        </button>
+      </div>
+
+      <!-- Save Project -->
+      <div id="save_project_bar" style="margin-top:12px;">
+        <button class="btn btn-secondary" id="btn_save_project_open" style="width:100%; background:rgba(0,204,136,0.08); border-color:rgba(0,204,136,0.25); color:#00cc88;">
+          <i class="fa-solid fa-floppy-disk"></i> Save Project
+        </button>
+        <div id="save_project_form" style="display:none; margin-top:8px; background:rgba(0,204,136,0.05); border:1px solid rgba(0,204,136,0.2); border-radius:10px; padding:12px; gap:8px; flex-direction:column;">
+          <input id="save_project_name" type="text" placeholder="Project name (e.g. GPT-5 Launch Campaign)" style="width:100%; box-sizing:border-box; background:rgba(0,0,0,0.3); border:1px solid rgba(0,204,136,0.25); color:#fff; border-radius:7px; padding:8px 12px; font-size:12px;" maxlength="60">
+          <textarea id="save_project_notes" placeholder="Notes (optional)" rows="2" style="width:100%; box-sizing:border-box; background:rgba(0,0,0,0.3); border:1px solid rgba(0,204,136,0.2); color:#fff; border-radius:7px; padding:8px 12px; font-size:11px; resize:none;"></textarea>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary" id="btn_save_project_confirm" style="flex:1; background:rgba(0,204,136,0.18); border-color:rgba(0,204,136,0.4); color:#00cc88; font-size:11px; padding:7px;">
+              <i class="fa-solid fa-check"></i> Save
+            </button>
+            <button class="btn btn-secondary" id="btn_save_project_cancel" style="font-size:11px; padding:7px 12px;">
+              Cancel
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Workspace Viewport (Right Column) -->
+    <section class="workspace-display">
+      
+      <!-- Slide Deck Viewport -->
+      <div class="deck-container">
+        <div class="deck-header">
+          <h2 class="deck-title"><i class="fa-solid fa-film"></i> Live Slide Preview</h2>
+        </div>
+
+        <div class="carousel-grid" id="dashboard_carousel_grid">
+          <!-- Canvas elements will be dynamically appended here! -->
+        </div>
+      </div>
+
+      <!-- Project Library -->
+      <section class="glass-panel pipeline-panel">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+          <h2 class="section-title" style="margin-bottom:0;"><i class="fa-solid fa-folder-open"></i> Project Library</h2>
+          <span id="project_count_badge" style="font-size:10px; color:var(--text-secondary);"></span>
+        </div>
+
+        <!-- User-saved projects (dynamic) -->
+        <div id="user_projects_list"></div>
+
+        <!-- Divider shown only when user projects exist -->
+        <div id="demo_drafts_divider" style="display:none; margin:14px 0 10px; border-top:1px solid rgba(255,255,255,0.06); padding-top:10px;">
+          <span style="font-size:10px; color:var(--text-secondary); letter-spacing:1px; text-transform:uppercase;">Demo Drafts</span>
+        </div>
+
+        <!-- Hardcoded demo drafts -->
+        <div class="pipeline-list" id="story_history_list">
+          <div class="pipeline-item">
+            <div class="item-meta">
+              <span class="item-num">Story 01</span>
+              <span class="item-title">Claude Doubled Usage Limits</span>
+              <span class="item-date">May 23, 2026</span>
+            </div>
+            <button class="download-btn btn-secondary" style="width:auto; padding:6px 12px; font-size:10px;" onclick="loadDraftStory(1)">
+              <i class="fa-solid fa-folder-open"></i> Open
+            </button>
+          </div>
+          <div class="pipeline-item" style="opacity:0.6;">
+            <div class="item-meta">
+              <span class="item-num">Story 00 (Reference)</span>
+              <span class="item-title">NaviGo Marketing Kickoff Deck</span>
+              <span class="item-date">May 22, 2026</span>
+            </div>
+            <button class="download-btn btn-secondary" style="width:auto; padding:6px 12px; font-size:10px;" onclick="loadDraftStory(2)">
+              <i class="fa-solid fa-folder-open"></i> Open
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </section>
+
+  </main>
+
+  <!-- Single Post Creator Dashboard -->
+  <section id="single_post_section" style="display:none; max-width:1400px; margin:0 auto;">
+    <div class="dashboard-grid">
+
+      <!-- Left Sidebar -->
+      <aside class="glass-panel" id="sp_sidebar">
+        <h2 class="section-title"><i class="fa-solid fa-image"></i> Single Post Creator</h2>
+
+        <!-- Always visible: Format + Layout + Brand -->
+        <section class="form-group" style="margin-bottom:16px;">
+          <label>Post Format</label>
+          <div class="sp-size-picker" id="sp_size_picker">
+            <button class="sp-size-btn active" data-size="portrait">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+              <span>4:5 Portrait</span>
+              <small>1080 × 1350</small>
+            </button>
+            <button class="sp-size-btn" data-size="reel">
+              <i class="fa-solid fa-clapperboard"></i>
+              <span>9:16 Reel</span>
+              <small>1080 × 1920</small>
+            </button>
+            <button class="sp-size-btn" data-size="square">
+              <i class="fa-regular fa-square"></i>
+              <span>1:1 Square</span>
+              <small>1080 × 1080</small>
+            </button>
+          </div>
+        </section>
+
+        <div class="config-strip" style="padding-top:0; margin-bottom:12px;">
+          <div>
+            <span class="config-strip-label">Visual Layout</span>
+            <div class="source-tabs" id="sp_layout_tabs" style="margin-bottom:0;">
+              <button class="source-tab active" data-layout="bold"><i class="fa-solid fa-bolt me-1"></i> Bold</button>
+              <button class="source-tab" data-layout="card"><i class="fa-solid fa-id-card me-1"></i> Card</button>
+              <button class="source-tab" data-layout="minimal"><i class="fa-solid fa-circle-dot me-1"></i> Minimal</button>
+            </div>
+          </div>
+          <div>
+            <span class="config-strip-label">Workspace</span>
+            <select id="sp_brand_workspace" style="background:rgba(30,144,255,0.06);border:1px solid rgba(30,144,255,0.18);color:#1e90ff;font-weight:700;cursor:pointer;padding:8px 10px;border-radius:8px;font-size:12px;width:100%;">
+              <option value="navigo">NaviGo — AI & Tech</option>
+              <option value="cyberguard">CyberGuard — Cyber</option>
+              <option value="fitflow">FitFlow — Wellness</option>
+              <option value="fintech">FinTech — Finance</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Hero: Post Content Editor -->
+        <div class="slide-editor-hero">
+          <div class="slide-editor-hero-title">
+            <i class="fa-solid fa-pen-to-square"></i> Post Content
+          </div>
+
+          <div class="form-group">
+            <label>Headline <span style="opacity:0.5;font-weight:400;text-transform:none;letter-spacing:0;">(**Bold** = blue highlight)</span></label>
+            <input type="text" id="sp_headline" placeholder="e.g. AI is **changing everything** now">
+          </div>
+
+          <div class="form-group">
+            <label>Body / Subtext</label>
+            <textarea id="sp_body" placeholder="Supporting detail or subheading..." style="min-height:60px;resize:vertical;"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Image</label>
+            <div class="source-tabs" id="sp_image_mode_tabs" style="margin-bottom:10px;">
+              <button class="source-tab active" data-imgmode="background">
+                <i class="fa-solid fa-panorama me-1"></i>Background
+              </button>
+              <button class="source-tab" data-imgmode="card">
+                <i class="fa-regular fa-image me-1"></i>Card
+              </button>
+            </div>
+            <input type="text" id="sp_image_url" placeholder="Paste Unsplash URL or leave blank...">
+            <div style="margin-top:8px;">
+              <label id="sp_file_label" style="display:flex;align-items:center;gap:6px;padding:8px 12px;background:rgba(255,255,255,0.04);border:1px dashed rgba(255,255,255,0.14);border-radius:8px;cursor:pointer;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,0.55);justify-content:center;transition:all 0.2s;">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Upload Image
+                <input type="file" accept="image/*" id="sp_file_input" style="display:none;">
+              </label>
+            </div>
+          </div>
+
+          <!-- Phonto-style Text Formatting Toolbar -->
+          <div class="sp-text-format-bar">
+
+            <!-- Row 1: Font Family -->
+            <div class="form-group" style="margin-bottom:10px;">
+              <label>Font Family</label>
+              <select id="sp_font_family" class="config-select" style="height:auto; padding:9px 10px !important;">
+                <option value="Montserrat" selected>Montserrat</option>
+                <option value="Anton">Anton — Impact</option>
+                <option value="Barlow Condensed">Barlow Condensed</option>
+                <option value="Bebas Neue">Bebas Neue</option>
+                <option value="Cinzel">Cinzel — Elegant</option>
+                <option value="Courier Prime">Courier Prime</option>
+                <option value="Inter">Inter — Clean</option>
+                <option value="Nunito">Nunito — Round</option>
+                <option value="Oswald">Oswald — Narrow</option>
+                <option value="Outfit">Outfit — Modern</option>
+                <option value="Playfair Display">Playfair Display</option>
+                <option value="Raleway">Raleway — Thin</option>
+              </select>
+            </div>
+
+            <!-- Row 2: Size slider + Bold / Italic -->
+            <div style="display:flex; align-items:flex-end; gap:10px; margin-bottom:10px;">
+              <div style="flex:1;">
+                <label style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-secondary); display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  Font Size
+                  <span id="sp_font_size_val" style="color:var(--accent-blue); font-size:11px; font-weight:800; background:rgba(30,144,255,0.1); padding:2px 7px; border-radius:6px;">64px</span>
+                </label>
+                <input type="range" id="sp_font_size" min="20" max="130" value="64" step="2"
+                  style="width:100%; height:4px; accent-color:var(--accent-blue); cursor:pointer; border-radius:4px;">
+              </div>
+              <div style="display:flex; gap:5px; padding-bottom:2px;">
+                <button id="sp_btn_bold" class="sp-fmt-btn active" title="Bold" style="font-weight:900; font-size:14px;">B</button>
+                <button id="sp_btn_italic" class="sp-fmt-btn" title="Italic" style="font-style:italic; font-size:14px;">I</button>
+              </div>
+            </div>
+
+            <!-- Row 3: Alignment -->
+            <div class="form-group" style="margin-bottom:10px;">
+              <label>Text Align</label>
+              <div class="sp-align-picker" id="sp_align_picker">
+                <button class="sp-align-btn active" data-align="left"><i class="fa-solid fa-align-left"></i></button>
+                <button class="sp-align-btn" data-align="center"><i class="fa-solid fa-align-center"></i></button>
+                <button class="sp-align-btn" data-align="right"><i class="fa-solid fa-align-right"></i></button>
+              </div>
+            </div>
+
+            <!-- Row 4: Text Color + Opacity -->
+            <div style="display:flex; gap:8px; align-items:flex-end; margin-bottom:10px; border-top:1px solid rgba(255,255,255,0.06); padding-top:10px;">
+              <div>
+                <span style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-secondary); display:block; margin-bottom:6px;">Text Color</span>
+                <div class="sp-stroke-color-wrap" title="Text Color" style="width:42px; height:34px; border-radius:8px;">
+                  <input type="color" id="sp_text_color" value="#ffffff">
+                </div>
+              </div>
+              <div style="flex:1;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <span style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-secondary);">Opacity</span>
+                  <span id="sp_opacity_val" style="color:var(--accent-blue); font-size:11px; font-weight:800; background:rgba(30,144,255,0.1); padding:2px 7px; border-radius:6px;">100%</span>
+                </div>
+                <input type="range" id="sp_opacity" min="0" max="100" value="100" step="1"
+                  style="width:100%; height:4px; accent-color:var(--accent-blue); cursor:pointer; border-radius:4px;">
+              </div>
+            </div>
+
+            <!-- Row 5: Letter Spacing -->
+            <div style="margin-bottom:10px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-secondary);">Letter Spacing</span>
+                <span id="sp_ls_val" style="color:var(--accent-blue); font-size:11px; font-weight:800; background:rgba(30,144,255,0.1); padding:2px 7px; border-radius:6px;">0px</span>
+              </div>
+              <input type="range" id="sp_letter_spacing" min="-10" max="30" value="0" step="1"
+                style="width:100%; height:4px; accent-color:var(--accent-blue); cursor:pointer; border-radius:4px;">
+            </div>
+
+            <!-- Row 6: Text Background Box -->
+            <div class="sp-stroke-row">
+              <div class="sp-stroke-toggle-wrap">
+                <label class="sp-toggle-label">
+                  <input type="checkbox" id="sp_textbg_enable">
+                  <span class="sp-toggle-track"><span class="sp-toggle-thumb"></span></span>
+                  Text Background Box
+                </label>
+              </div>
+              <div class="sp-stroke-controls" id="sp_textbg_controls">
+                <div class="sp-stroke-color-wrap" title="Box Color">
+                  <input type="color" id="sp_textbg_color" value="#000000">
+                </div>
+                <div style="flex:1;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                    <span style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-secondary);">Opacity</span>
+                    <span id="sp_textbg_opacity_val" style="color:var(--accent-blue); font-size:11px; font-weight:800; background:rgba(30,144,255,0.1); padding:2px 7px; border-radius:6px;">50%</span>
+                  </div>
+                  <input type="range" id="sp_textbg_opacity" min="5" max="100" value="50" step="5"
+                    style="width:100%; height:4px; accent-color:var(--accent-blue); cursor:pointer; border-radius:4px;">
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 7: Stroke -->
+            <div class="sp-stroke-row" style="margin-top:10px;">
+              <div class="sp-stroke-toggle-wrap">
+                <label class="sp-toggle-label">
+                  <input type="checkbox" id="sp_stroke_enable">
+                  <span class="sp-toggle-track"><span class="sp-toggle-thumb"></span></span>
+                  Stroke (Outline)
+                </label>
+              </div>
+              <div class="sp-stroke-controls" id="sp_stroke_controls">
+                <div class="sp-stroke-color-wrap" title="Stroke Color">
+                  <input type="color" id="sp_stroke_color" value="#000000">
+                </div>
+                <div style="flex:1;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                    <span style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-secondary);">Width</span>
+                    <span id="sp_stroke_width_val" style="color:var(--accent-blue); font-size:11px; font-weight:800; background:rgba(30,144,255,0.1); padding:2px 7px; border-radius:6px;">4px</span>
+                  </div>
+                  <input type="range" id="sp_stroke_width" min="1" max="30" value="4" step="1"
+                    style="width:100%; height:4px; accent-color:var(--accent-blue); cursor:pointer; border-radius:4px;">
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Layers Panel -->
+        <div class="sp-layers-panel">
+          <div class="sp-layers-header">
+            <span class="sp-layers-title"><i class="fa-solid fa-layer-group"></i> Text Layers</span>
+            <button id="sp_btn_add_layer" class="sp-add-layer-btn">
+              <i class="fa-solid fa-plus"></i> Add Text
+            </button>
+          </div>
+          <div id="sp_layers_list" class="sp-layers-list">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Caption Generator — collapsible -->
+        <details class="config-section">
+          <summary>
+            <span><i class="fa-solid fa-wand-magic-sparkles" style="color:#00cc88; margin-right:6px;"></i>Caption Generator</span>
+            <i class="fa-solid fa-chevron-down chev"></i>
+          </summary>
+          <div class="config-section-body">
+            <span class="config-label" style="color:var(--text-muted); text-transform:uppercase; font-size:10px; letter-spacing:1px;">Platform</span>
+            <div class="source-tabs" id="sp_platform_tabs" style="margin-bottom:12px; flex-wrap:wrap; gap:5px;">
+              <button class="source-tab active" data-platform="instagram" style="font-size:10px;padding:6px 10px;">
+                <i class="fa-brands fa-instagram me-1"></i>Instagram
+              </button>
+              <button class="source-tab" data-platform="twitter" style="font-size:10px;padding:6px 10px;">
+                <i class="fa-brands fa-x-twitter me-1"></i>X / Twitter
+              </button>
+              <button class="source-tab" data-platform="linkedin" style="font-size:10px;padding:6px 10px;">
+                <i class="fa-brands fa-linkedin me-1"></i>LinkedIn
+              </button>
+              <button class="source-tab" data-platform="facebook" style="font-size:10px;padding:6px 10px;">
+                <i class="fa-brands fa-facebook me-1"></i>Facebook
+              </button>
+              <button class="source-tab" data-platform="youtube" style="font-size:10px;padding:6px 10px;">
+                <i class="fa-brands fa-youtube me-1"></i>YouTube
+              </button>
+            </div>
+            <span class="config-label" style="color:var(--text-muted); text-transform:uppercase; font-size:10px; letter-spacing:1px;">Tone</span>
+            <select id="sp_caption_tone" class="config-select" style="height:auto; padding:9px 12px !important; margin-bottom:12px;">
+              <option value="viral">Viral Hook</option>
+              <option value="editorial">News Editorial</option>
+              <option value="b2b">Authority B2B</option>
+              <option value="empathetic">Empathetic</option>
+            </select>
+            <button class="btn btn-primary" id="sp_btn_generate_caption" style="background:linear-gradient(135deg,rgba(0,204,136,0.18),rgba(0,204,136,0.04));border-color:rgba(0,204,136,0.35);color:#00cc88;">
+              <i class="fa-solid fa-bolt"></i> Generate Caption
+            </button>
+          </div>
+        </details>
+
+        <!-- Download -->
+        <div class="action-buttons" style="margin-top:16px;">
+          <button class="btn btn-primary" id="sp_btn_download">
+            <i class="fa-solid fa-download"></i> Download Post
+          </button>
+        </div>
+      </aside>
+
+      <!-- Right: Canvas Preview + Caption Output -->
+      <section class="workspace-display">
+
+        <!-- Canvas Preview -->
+        <div class="deck-container">
+          <div class="deck-header">
+            <h2 class="deck-title"><i class="fa-solid fa-image"></i> Live Post Preview</h2>
+            <div class="sp-preview-actions">
+              <span id="sp_size_label" style="font-size:11px;color:var(--text-muted);font-weight:700;letter-spacing:1px;text-transform:uppercase;">1080 × 1350 · Portrait</span>
+              <button class="btn btn-primary sp-download-inline" id="sp_btn_download_preview" type="button">
+                <i class="fa-solid fa-download"></i> Download
+              </button>
+            </div>
+          </div>
+          <div class="sp-canvas-container">
+            <div class="sp-canvas-inner" id="sp_canvas_inner" style="aspect-ratio:4/5;">
+              <canvas id="sp_canvas" width="1080" height="1350"></canvas>
+              <button class="slide-zoom-btn" id="sp_zoom_btn" style="opacity:1;transform:scale(1);">
+                <i class="fa-solid fa-magnifying-glass-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caption Output -->
+        <div class="glass-panel sp-caption-panel">
+          <div class="deck-header" style="margin-bottom:14px;">
+            <h2 class="deck-title"><i class="fa-solid fa-comment-dots"></i> Generated Caption</h2>
+            <button class="btn-download-slide" id="sp_btn_copy_caption" style="width:auto;padding:8px 14px;font-size:10px;">
+              <i class="fa-solid fa-copy me-1"></i>Copy
+            </button>
+          </div>
+          <textarea id="sp_caption_output" class="sp-caption-output" placeholder="Select a platform & tone, then click Generate Caption for a ready-to-post social media caption..."></textarea>
+          <div id="sp_char_count" style="text-align:right;font-size:10px;color:var(--text-muted);margin-top:6px;">0 characters</div>
+        </div>
+
+      </section>
+    </div>
+  </section>
+
+  <!-- Project Preview Modal -->
+  <div id="proj_preview_modal" class="proj-modal" aria-hidden="true" role="dialog" aria-label="Project Preview">
+    <div class="proj-modal-card">
+      <div class="proj-modal-header">
+        <div class="proj-modal-title-wrap">
+          <i class="fa-solid fa-folder-open" style="color:var(--accent-blue);"></i>
+          <span id="proj_modal_name" class="proj-modal-title">Project Name</span>
+        </div>
+        <button class="proj-modal-close" id="proj_modal_close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="proj-modal-meta" id="proj_modal_meta"></div>
+
+      <div id="proj_modal_notes_wrap" class="proj-modal-notes-wrap" style="display:none;">
+        <i class="fa-solid fa-note-sticky" style="color:var(--text-muted); font-size:11px;"></i>
+        <span id="proj_modal_notes" class="proj-modal-notes"></span>
+      </div>
+
+      <div class="proj-modal-slides" id="proj_modal_slides"></div>
+
+      <div class="proj-modal-warning" id="proj_modal_warning" style="display:none;">
+        <i class="fa-solid fa-triangle-exclamation" style="color:#ff9800;"></i>
+        <span id="proj_modal_warning_text"></span>
+      </div>
+
+      <div class="proj-modal-actions">
+        <button class="btn btn-secondary" id="proj_modal_cancel" style="flex:1;">
+          <i class="fa-solid fa-xmark"></i> Cancel
+        </button>
+        <button class="btn btn-primary" id="proj_modal_load" style="flex:2;">
+          <i class="fa-solid fa-folder-open"></i> Load Project
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide Zoom Lightbox Modal -->
+  <div id="zoom_modal" class="zoom-modal" aria-hidden="true" role="dialog" aria-label="Slide Zoom Preview">
+    <div class="zoom-modal-close" id="zoom_modal_close"><i class="fa-solid fa-xmark"></i></div>
+    <div class="zoom-modal-content">
+      <canvas id="zoom_canvas" width="1080" height="1350"></canvas>
+    </div>
+    <div class="zoom-modal-caption" id="zoom_modal_caption">Slide Preview (1080 x 1350)</div>
+  </div>
+
+  <!-- API Key Settings Modal -->
+  <div id="settings_modal" class="proj-modal" aria-hidden="true" role="dialog" aria-label="API Settings">
+    <div class="proj-modal-card" style="max-width: 460px;">
+      <div class="proj-modal-header">
+        <div class="proj-modal-title-wrap">
+          <i class="fa-solid fa-key" style="color:var(--accent-blue);"></i>
+          <span class="proj-modal-title">API Settings</span>
+        </div>
+        <button class="proj-modal-close" id="settings_modal_close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="proj-modal-meta" style="padding: 20px 24px; display: flex; flex-direction: column; gap: 20px; max-height: 60vh; overflow-y: auto;">
+        <p style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.6; font-family: 'Inter', sans-serif;">
+          Enter your API credentials below. They are saved securely in your browser's local storage and are never sent to any server other than the official APIs.
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <label for="settings_deepseek_key" style="font-size: 11px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; font-family: 'Montserrat', sans-serif;">DeepSeek API Key</label>
+          <input type="password" id="settings_deepseek_key" placeholder="sk-..." style="font-family: monospace;">
+          <span style="font-size: 11px; color: var(--text-muted); line-height: 1.4; font-family: 'Inter', sans-serif;">Required for AI outline & copy generation. Get it from <a href="https://platform.deepseek.com/" target="_blank" style="color: var(--accent-blue); text-decoration: underline;">DeepSeek Console</a>.</span>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <label for="settings_unsplash_key" style="font-size: 11px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; font-family: 'Montserrat', sans-serif;">Unsplash Access Key</label>
+          <input type="password" id="settings_unsplash_key" placeholder="Access Key..." style="font-family: monospace;">
+          <span style="font-size: 11px; color: var(--text-muted); line-height: 1.4; font-family: 'Inter', sans-serif;">Required for matching images dynamically. Get it from <a href="https://unsplash.com/developers" target="_blank" style="color: var(--accent-blue); text-decoration: underline;">Unsplash Developers</a>.</span>
+        </div>
+      </div>
+
+      <div class="proj-modal-actions" style="padding: 20px 24px; border-top: 1px solid rgba(255, 255, 255, 0.06); display: flex; gap: 12px;">
+        <button class="btn btn-secondary" id="settings_modal_cancel" style="flex:1; padding: 12px;">
+          <i class="fa-solid fa-xmark"></i> Cancel
+        </button>
+        <button class="btn btn-primary" id="settings_modal_save" style="flex:1.5; padding: 12px;">
+          <i class="fa-solid fa-floppy-disk"></i> Save Keys
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast_notification" style="position:fixed; bottom:32px; left:50%; transform:translateX(-50%) translateY(20px); background:#0b1626; border:1px solid rgba(30,144,255,0.3); color:#fff; padding:10px 20px; border-radius:30px; font-family:'Montserrat',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.5px; z-index:3000; opacity:0; pointer-events:none; transition:all 0.3s ease; display:flex; align-items:center; gap:8px; white-space:nowrap; box-shadow:0 8px 24px rgba(0,0,0,0.4);">
+    <i class="fa-solid fa-circle-check" style="color:#1e90ff;"></i>
+    <span id="toast_text">Draft saved</span>
+  </div>
+
+  <!-- AI Processing Overlay -->
+  <div id="ai_loading_overlay" class="ai-loading-overlay" aria-hidden="true" style="display: none;">
+    <div class="ai-loading-card">
+      <div class="ai-spinner"></div>
+      <h3 id="ai_loading_title">AI Engine Initializing...</h3>
+      <p id="ai_loading_status">Reading input pipeline source...</p>
+    </div>
+  </div>
+
+  <!-- Content Review Modal -->
+  <div id="content_review_modal" style="display:none; position:fixed; inset:0; z-index:4000; background:rgba(2,7,13,0.92); backdrop-filter:blur(12px); overflow-y:auto; padding:24px 16px;">
+    <div style="max-width:780px; margin:0 auto;">
+
+      <!-- Header -->
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; position:sticky; top:0; background:rgba(2,7,13,0.95); padding:16px 0; z-index:10; border-bottom:1px solid rgba(30,144,255,0.15);">
+        <div>
+          <div style="font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:#1e90ff; margin-bottom:4px;"><i class="fa-solid fa-wand-magic-sparkles"></i> DeepSeek AI — Content Review</div>
+          <div style="font-family:'Inter',sans-serif; font-size:13px; color:rgba(255,255,255,0.55);">Review and edit before rendering to slides</div>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button id="cr_btn_regenerate" style="background:rgba(255,71,87,0.1); border:1px solid rgba(255,71,87,0.3); color:#ff4757; font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; padding:10px 18px; border-radius:10px; cursor:pointer; display:flex; align-items:center; gap:7px;">
+            <i class="fa-solid fa-rotate"></i> Regenerate
+          </button>
+          <button id="cr_btn_apply" style="background:linear-gradient(135deg,#1e90ff,#0066cc); border:none; color:#fff; font-family:'Montserrat',sans-serif; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:1px; padding:10px 22px; border-radius:10px; cursor:pointer; display:flex; align-items:center; gap:7px; box-shadow:0 4px 20px rgba(30,144,255,0.4);">
+            <i class="fa-solid fa-check"></i> Apply to Slides
+          </button>
+        </div>
+      </div>
+
+      <!-- Slides List (populated by JS) -->
+      <div id="cr_slides_list" style="display:flex; flex-direction:column; gap:16px; padding-bottom:40px;"></div>
+    </div>
+  </div>
+
+  <!-- JS Scripts -->
+  <script src="app.js?v=1.0.20"></script>
+</body>
+</html>

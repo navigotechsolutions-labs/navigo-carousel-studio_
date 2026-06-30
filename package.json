@@ -1,0 +1,15 @@
+{
+  "name": "navigo-carousel-studio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-static.js",
+    "deploy": "node scripts/deploy.js",
+    "start": "python -m http.server 8000",
+    "test": "npm --prefix testing test",
+    "watch": "node scripts/watch-deploy.js"
+  },
+  "devDependencies": {
+    "basic-ftp": "^5.2.0"
+  }
+}
